@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "resume-screening"
+version = "1.0.0"
+description = "Explainable NLP-based resume and job-description matching"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{name = "AI Resume Screening System"}]
+dependencies = []
+
+[project.optional-dependencies]
+app = ["streamlit>=1.50"]
+files = ["pypdf>=4.0", "python-docx>=1.1"]
+dev = ["pytest>=8.0"]
+all = [
+  "streamlit>=1.50",
+  "pypdf>=4.0",
+  "python-docx>=1.1",
+  "pytest>=8.0",
+]
+
+[project.scripts]
+resume-screen = "resume_screening.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
